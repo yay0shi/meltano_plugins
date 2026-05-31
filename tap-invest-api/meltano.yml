@@ -1,0 +1,49 @@
+send_anonymous_usage_stats: true
+project_id: "tap-invest-api"
+default_environment: test
+requires_meltano: ">=4.0"
+environments:
+- name: test
+plugins:
+  extractors:
+  - name: "tap-invest-api"
+    namespace: "tap_invest_api"
+    pip_url: -e .
+    capabilities:
+    - state
+    - catalog
+    - discover
+    - about
+    - stream-maps
+    - structured-logging
+
+    # TODO: Declare settings and their types here:
+    settings:
+    - name: api_url
+      kind: string
+      description: Базовый URL
+    - name: access_token_url
+      kind: string
+      description: URL для получения OAuth токена
+    - name: client_id
+      kind: password
+      description: ID для авторизации
+    - name: client_secret
+      kind: password
+      description: Секретный ключ 
+    - name: key_field
+      kind: string
+      description: Идентификатор
+      
+    # TODO: Declare default configuration values here:
+    config:
+      api_url: "http://host.docker.internal:5047"
+      access_token_url: "http://host.docker.internal:5047/connect/token"
+      client_id: $TAP_INVEST_API_CLIENT_ID
+      client_secret: $TAP_INVEST_API_CLIENT_SECRET
+      key_field: '0000000000000000'
+
+  loaders:
+  - name: target-jsonl
+    variant: andyh1203
+    pip_url: target-jsonl
